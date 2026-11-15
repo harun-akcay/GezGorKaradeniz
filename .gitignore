@@ -1,6 +1,9 @@
 # Claude Code ayarları ve skill dosyaları (siteye ait değil)
 .claude/
 
+# Ham harita dosyaları (81 il); siteye sadece data/ altındaki Karadeniz verisi girer
+svg/
+
 # Ödev belgesi
 *.pdf
 
