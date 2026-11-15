@@ -1,0 +1,483 @@
+/* ==========================================================
+   GezGör Karadeniz – tek stil dosyası
+   İçindekiler: 1) Değişkenler  2) Temel  3) Üst bölüm
+                4) Harita  5) Panel  6) Alt bölüm  7) Kırılma noktaları
+   ========================================================== */
+
+/* ---------- 1) Değişkenler ---------- */
+:root {
+  /* Renkler: deniz (kuzey), yayla ve çay (kara), sis (zemin), fındık (vurgu) */
+  --deniz: #0e3a4a;
+  --deniz-acik: #1f5a6e;
+  --yayla: #2e6b45;
+  --cay: #6a9f6c;
+  --sis: #edf2f0;
+  --findik: #b4701f;
+  --murekkep: #13242b;
+  --kagit: #ffffff;
+  --cizgi: #cfdad6;
+  --hata: #a3281e;
+
+  --yazi-baslik: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --yazi-govde: "Figtree", "Segoe UI", sans-serif;
+
+  --bosluk-1: 0.5rem;
+  --bosluk-2: 1rem;
+  --bosluk-3: 1.5rem;
+  --bosluk-4: 2.5rem;
+  --kose: 6px;
+  --gecis: 180ms ease;
+}
+
+/* ---------- 2) Temel ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--yazi-govde);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--murekkep);
+  background: var(--sis);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--yazi-baslik);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--findik);
+  outline-offset: 2px;
+}
+
+/* Ekranda görünmez, ekran okuyucuda okunur */
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 3) Üst bölüm (deniz) ---------- */
+.site-baslik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-2);
+  background: var(--deniz);
+  color: var(--kagit);
+}
+
+.marka {
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  padding: 0.35rem 0.1rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--gecis);
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  border-bottom-color: var(--kagit);
+}
+
+.giris {
+  padding: var(--bosluk-3) var(--bosluk-2) calc(var(--bosluk-4) * 2);
+  background: var(--deniz);
+  color: var(--kagit);
+}
+
+.giris h1 {
+  max-width: 14ch;
+  font-size: clamp(2.1rem, 8vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.giris p {
+  max-width: 44ch;
+  margin-top: var(--bosluk-2);
+  font-size: 1.1rem;
+  color: #d5e4e6;
+}
+
+/* ---------- 4) Harita ---------- */
+.kesif {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-2);
+}
+
+/* Harita, deniz renkli girişin üstüne biraz taşar */
+.harita-alani {
+  margin-top: calc(var(--bosluk-4) * -1);
+}
+
+.harita-cerceve {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--kagit);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  overflow: hidden;
+}
+
+#harita {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.il,
+.ilce {
+  stroke: var(--kagit);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill var(--gecis), opacity var(--gecis);
+}
+
+.il {
+  fill: var(--yayla);
+}
+
+.il:hover,
+.il:focus-visible {
+  fill: var(--deniz-acik);
+}
+
+.il:focus-visible,
+.ilce:focus-visible {
+  outline: none;
+  stroke: var(--findik);
+  stroke-width: 3px;
+}
+
+/* Arama ile eşleşmeyen iller */
+.il.eslesmiyor {
+  opacity: 0.25;
+}
+
+/* Bir il seçiliyken: diğer iller solar, il adları gizlenir */
+#harita.yakin .il {
+  opacity: 0.22;
+}
+
+#harita.yakin .il.secili {
+  opacity: 1;
+  fill: var(--cay);
+}
+
+.ilce {
+  fill: var(--cay);
+  stroke-width: 1px;
+}
+
+.ilce:hover,
+.ilce.vurgulu {
+  fill: var(--yayla);
+}
+
+.ilce.secili {
+  fill: var(--findik);
+}
+
+.il-etiket {
+  font-family: var(--yazi-govde);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--kagit);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  transition: opacity var(--gecis);
+  /* Telefon ve tablette il adları okunmayacak kadar küçük kalır; liste kullanılır */
+  display: none;
+}
+
+#harita.yakin .il-etiket,
+#harita.yakin .deniz-etiketi {
+  opacity: 0;
+}
+
+.deniz-etiketi {
+  font-family: var(--yazi-baslik);
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  fill: var(--deniz-acik);
+  opacity: 0.55;
+  text-anchor: middle;
+  pointer-events: none;
+  transition: opacity var(--gecis);
+}
+
+.durum {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bosluk-1);
+  padding: var(--bosluk-2);
+  text-align: center;
+  background: var(--kagit);
+}
+
+.durum.hata,
+.durum-satir.hata {
+  color: var(--hata);
+}
+
+.geri-dugmesi {
+  position: absolute;
+  top: var(--bosluk-1);
+  left: var(--bosluk-1);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.geri-dugmesi,
+.durum button {
+  padding: 0.45rem 0.8rem;
+  font-weight: 600;
+  color: var(--kagit);
+  background: var(--deniz);
+  border: 0;
+  border-radius: var(--kose);
+  transition: background var(--gecis);
+}
+
+.geri-dugmesi:hover,
+.durum button:hover {
+  background: var(--deniz-acik);
+}
+
+/* ---------- 5) Panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+}
+
+.panel h2 {
+  font-size: 1.5rem;
+}
+
+.panel h3 {
+  margin-top: var(--bosluk-2);
+  font-size: 1rem;
+}
+
+.il-detay {
+  padding: var(--bosluk-2);
+  background: var(--kagit);
+  border-left: 4px solid var(--yayla);
+  border-radius: var(--kose);
+}
+
+.il-ozet,
+.durum-satir,
+.secili-ilce {
+  margin-top: var(--bosluk-1);
+}
+
+.durum-satir:empty,
+.secili-ilce:empty {
+  display: none;
+}
+
+.ilce-listesi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: var(--bosluk-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ilce-listesi button {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.92rem;
+  background: var(--sis);
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  transition: background var(--gecis), border-color var(--gecis), color var(--gecis);
+}
+
+.ilce-listesi button:hover,
+.ilce-listesi button.vurgulu {
+  border-color: var(--yayla);
+}
+
+.ilce-listesi button[aria-pressed="true"] {
+  color: var(--kagit);
+  background: var(--findik);
+  border-color: var(--findik);
+}
+
+.secili-ilce {
+  font-weight: 600;
+}
+
+.il-arama label {
+  display: block;
+  margin-top: var(--bosluk-2);
+  font-weight: 600;
+}
+
+.il-arama input {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--murekkep);
+  background: var(--kagit);
+  border: 1px solid #8fa39d;
+  border-radius: var(--kose);
+  transition: border-color var(--gecis);
+}
+
+.il-arama input:hover,
+.il-arama input:focus {
+  border-color: var(--deniz);
+}
+
+.il-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--bosluk-1);
+  margin: var(--bosluk-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.il-listesi button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bosluk-1);
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  background: var(--kagit);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  transition: border-color var(--gecis), background var(--gecis);
+}
+
+.il-listesi button:hover {
+  border-color: var(--yayla);
+}
+
+.il-listesi button[aria-pressed="true"] {
+  color: var(--kagit);
+  background: var(--yayla);
+  border-color: var(--yayla);
+}
+
+.il-listesi .plaka {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ---------- 6) Alt bölüm ---------- */
+.site-alt {
+  margin-top: var(--bosluk-4);
+  padding: var(--bosluk-3) var(--bosluk-2);
+  font-size: 0.92rem;
+  color: #d5e4e6;
+  background: var(--deniz);
+}
+
+/* ---------- 7) Kırılma noktaları ---------- */
+
+/* Tablet */
+@media (min-width: 600px) {
+  .site-baslik,
+  .giris,
+  .kesif,
+  .site-alt {
+    padding-left: var(--bosluk-3);
+    padding-right: var(--bosluk-3);
+  }
+
+  .harita-cerceve {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Masaüstü: harita solda, panel sağda */
+@media (min-width: 1024px) {
+  .site-baslik,
+  .giris,
+  .kesif,
+  .site-alt {
+    padding-left: var(--bosluk-4);
+    padding-right: var(--bosluk-4);
+  }
+
+  .kesif {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: start;
+  }
+
+  .harita-cerceve {
+    aspect-ratio: 5 / 2;
+  }
+
+  .il-etiket {
+    display: block;
+  }
+}
+
+/* Hareket azaltma tercihi */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

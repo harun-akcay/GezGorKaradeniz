@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karadeniz Bölgesi'nin 18 ilini ve ilçelerini etkileşimli harita üzerinden keşfedin.">
+  <title>GezGör Karadeniz – Harita</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/harita.js" defer></script>
+</head>
+<body>
+  <header class="site-baslik">
+    <a class="marka" href="index.html">GezGör Karadeniz</a>
+    <nav aria-label="Ana menü">
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Harita</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="giris" aria-labelledby="giris-baslik">
+      <h1 id="giris-baslik">Karadeniz'i haritadan keşfet</h1>
+      <p>Bir ile dokun; harita o ile yaklaşsın, ilçeleri ortaya çıksın.</p>
+    </section>
+
+    <div class="kesif">
+      <section class="harita-alani" aria-labelledby="harita-baslik">
+        <h2 id="harita-baslik" class="gorunmez">Karadeniz Bölgesi haritası</h2>
+
+        <div class="harita-cerceve">
+          <svg id="harita" viewBox="348 -44 944 290" role="group" aria-label="Karadeniz Bölgesi il haritası">
+            <text id="deniz-etiketi" class="deniz-etiketi" x="930" y="42">Karadeniz</text>
+            <g id="katman-iller"></g>
+            <g id="katman-ilceler"></g>
+            <g id="katman-etiketler" aria-hidden="true"></g>
+          </svg>
+
+          <p id="harita-durum" class="durum" role="status">Harita yükleniyor…</p>
+          <button id="geri-dugmesi" class="geri-dugmesi" type="button" hidden>Tüm bölgeye dön</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="İl bilgileri">
+        <section id="il-detay" class="il-detay" aria-live="polite" hidden>
+          <h2 id="il-adi"></h2>
+          <p id="il-ozet" class="il-ozet"></p>
+          <h3>İlçeler</h3>
+          <p id="ilce-durum" class="durum-satir" role="status"></p>
+          <ul id="ilce-listesi" class="ilce-listesi"></ul>
+          <p id="secili-ilce" class="secili-ilce"></p>
+        </section>
+
+        <section class="il-arama" aria-labelledby="il-arama-baslik">
+          <h2 id="il-arama-baslik">İller</h2>
+          <label for="il-ara">İl ara</label>
+          <input id="il-ara" type="search" placeholder="Örn. Trabzon" autocomplete="off">
+          <p id="arama-sonucu" class="durum-satir" role="status"></p>
+          <ul id="il-listesi" class="il-listesi"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <p>CEN303 Web Mobil Programlama final projesi. Harita verisi:
+      <a href="https://github.com/aakutlu/tr-svg-maps">aakutlu/tr-svg-maps</a></p>
+  </footer>
+</body>
+</html>
