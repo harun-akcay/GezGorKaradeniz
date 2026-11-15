@@ -1,0 +1,10 @@
+# Claude Code ayarları ve skill dosyaları (siteye ait değil)
+.claude/
+
+# Ödev belgesi
+*.pdf
+
+# İşletim sistemi / editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
