@@ -12,6 +12,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/ortak.js"></script>
+  <script src="js/hava.js" defer></script>
   <script src="js/harita.js" defer></script>
 </head>
 <body>
@@ -61,6 +62,12 @@
         <section id="il-detay" class="il-detay" aria-live="polite" hidden>
           <h2 id="il-adi"></h2>
           <p id="il-ozet" class="il-ozet"></p>
+
+          <section class="hava" aria-labelledby="hava-baslik">
+            <h3 id="hava-baslik">Hava durumu</h3>
+            <div id="hava-icerik" aria-live="polite"></div>
+          </section>
+
           <h3>İlçeler</h3>
           <p class="ipucu">Koyu renkli ilçelerde gezilecek yer var.</p>
           <p id="ilce-durum" class="durum-satir" role="status"></p>

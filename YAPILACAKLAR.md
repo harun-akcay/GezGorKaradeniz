@@ -21,7 +21,7 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [x] Gezilecek yeri olan ilçeler haritada farklı renkte
 - [x] İlçeye tıklayınca o ilçedeki yerler listelenir
 - [x] Yer kartına tıklayınca detay penceresi: büyük fotoğraf, galeri, Wikipedia'dan uzun bilgi (ek özellik)
-- [ ] İlin anlık hava durumu (Open-Meteo API, anahtarsız)
+- [x] İlin anlık hava durumu ve 3 günlük tahmin (Open-Meteo API, anahtarsız)
 
 ## 4. Gezilecek Yerler sayfası (`yerler.html`)
 - [x] Yer kartları `data/yerler.json`'dan `createElement` ile (`article`, görsel, `alt`)

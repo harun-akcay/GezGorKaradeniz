@@ -265,6 +265,7 @@ function ilSec(ilId) {
   history.replaceState(null, "", "#" + il.id);
   kutuyaGit(viewBoxaCevir(il.kutu, 0.12));
   ilceleriYukle(il);
+  havaDurumunuGoster(il.id, il.ad); // js/hava.js
 }
 
 async function ilceleriYukle(il) {

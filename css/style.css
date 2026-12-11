@@ -488,6 +488,130 @@ button {
   opacity: 0.75;
 }
 
+/* Hava durumu kartı (il paneli) */
+.hava {
+  margin-top: var(--bosluk-2);
+  padding: 0.75rem;
+  color: var(--kagit);
+  background: linear-gradient(135deg, var(--deniz) 0%, var(--deniz-acik) 100%);
+  border-radius: var(--kose);
+}
+
+.panel .hava h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.hava-durum {
+  font-size: 0.9rem;
+}
+
+.hava-durum.hata {
+  color: #ffd2cc;
+}
+
+.hava-durum.hata .metin-dugme {
+  color: var(--kagit);
+}
+
+.yukleniyor-yazi {
+  animation: nabiz 1.2s ease-in-out infinite;
+}
+
+@keyframes nabiz {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.hava-anlik {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hava-simge {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.hava-sicaklik {
+  font-family: var(--yazi-baslik);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hava-aciklama {
+  font-weight: 600;
+}
+
+.hava-yer {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.hava-ayrinti {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
+.hava-ayrinti div {
+  padding: 0.35rem 0.2rem;
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 4px;
+}
+
+.hava-ayrinti dt {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.hava-ayrinti dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.hava-tahmin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.hava-tahmin li {
+  display: grid;
+  grid-template-columns: 1fr auto 4.5rem 3.2rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.hava-simge-kucuk {
+  font-size: 1.1rem;
+}
+
+.hava-derece {
+  font-weight: 600;
+  text-align: right;
+}
+
+.hava-yagis {
+  font-size: 0.78rem;
+  text-align: right;
+  opacity: 0.8;
+}
+
 /* Paneldeki küçük yer kartları: solda fotoğraf, sağda yazı */
 .yer-listesi {
   display: flex;
