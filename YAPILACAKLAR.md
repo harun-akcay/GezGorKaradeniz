@@ -40,9 +40,10 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [x] `img/` klasörü: logo ve favicon (SVG, elle çizildi)
 
 ## 7. Son kontroller
-- [ ] Telefon, tablet ve masaüstünde test
-- [ ] Hiçbir yerde `innerHTML` ile kullanıcı girdisi yazılmadığını kontrol et
-- [ ] HTML içinde `onclick` gibi satır içi olay olmadığını kontrol et
+- [x] Telefon, tablet ve masaüstünde test (320, 375, 768, 1024, 1440 px; taşma yok)
+- [x] Hiçbir yerde `innerHTML` ile kullanıcı girdisi yazılmadığını kontrol et (projede hiç `innerHTML` yok)
+- [x] HTML içinde `onclick` gibi satır içi olay olmadığını kontrol et (yok; kütüphane, CDN ve API anahtarı da yok)
+- [x] Erişilebilirlik: tüm görsellerde alt, tüm alanlarda etiket, tekrar eden id yok, harita klavyeyle kullanılabiliyor
 
 ## 8. Yayına alma ve teslim
 - [ ] GitHub Pages'te yayına al
