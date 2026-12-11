@@ -428,8 +428,14 @@ function yerKartiOlustur(yer) {
   const metin = document.createElement("div");
   metin.className = "yer-mini-metin";
 
+  // Başlıktaki düğme CSS ile tüm kartı kaplar; karta tıklayınca detay penceresi açılır
   const baslik = document.createElement("h4");
-  baslik.textContent = yer.ad;
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "kart-dugme";
+  dugme.dataset.id = yer.id;
+  dugme.textContent = yer.ad;
+  baslik.appendChild(dugme);
 
   const etiket = document.createElement("p");
   etiket.className = "yer-etiket";
@@ -545,12 +551,24 @@ ilceListesi.addEventListener("mouseout", (olay) => {
   if (dugme) ilceyiVurgula(dugme.dataset.id, false);
 });
 
+// Yer kartına tıklayınca detay penceresi (js/ortak.js) açılır
+yerListesi.addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".kart-dugme");
+  if (!dugme) {
+    return;
+  }
+  const yer = yerler.find((aday) => aday.id === dugme.dataset.id);
+  const il = iller.find((aday) => aday.id === seciliIlId);
+  yerDetayiniAc(yer, { ilAdi: il ? il.ad : "", ilceAdi: ilceAdlari[yer.ilce] });
+});
+
 aramaKutusu.addEventListener("input", aramayiUygula);
 
 geriDugmesi.addEventListener("click", tumBolgeyeDon);
 
+// Esc tüm bölgeye döndürür; ama detay penceresi açıksa Esc sadece pencereyi kapatsın
 document.addEventListener("keydown", (olay) => {
-  if (olay.key === "Escape") {
+  if (olay.key === "Escape" && !olay.target.closest("dialog")) {
     tumBolgeyeDon();
   }
 });

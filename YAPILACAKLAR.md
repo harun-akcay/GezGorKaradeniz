@@ -20,11 +20,13 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [x] İl panelinde o ilin gezilecek yerleri
 - [x] Gezilecek yeri olan ilçeler haritada farklı renkte
 - [x] İlçeye tıklayınca o ilçedeki yerler listelenir
+- [x] Yer kartına tıklayınca detay penceresi: büyük fotoğraf, galeri, Wikipedia'dan uzun bilgi (ek özellik)
 - [ ] İlin anlık hava durumu (Open-Meteo API, anahtarsız)
 
 ## 4. Gezilecek Yerler sayfası (`yerler.html`)
 - [ ] Yer kartları `data/yerler.json`'dan `createElement` ile (`article`, görsel, `alt`)
 - [ ] Fotoğraf ve özet Wikipedia API'den; yükleniyor ve hata durumları
+- [ ] Karta tıklayınca aynı detay penceresi açılsın (yerDetayiniAc, js/ortak.js)
 - [ ] İl ve türe göre filtre + arama kutusu
 - [ ] Favori düğmesi (`localStorage`) ve "Sadece favoriler" filtresi
 
