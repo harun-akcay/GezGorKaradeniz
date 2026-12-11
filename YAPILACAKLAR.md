@@ -31,10 +31,10 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [x] Favori düğmesi (`localStorage`) ve "Sadece favoriler" filtresi
 
 ## 5. İletişim / Yer öner sayfası (`iletisim.html`)
-- [ ] Form: ad (`required`, `minlength`), e-posta (`type="email"`), il seçimi, mesaj
-- [ ] Gönderimde JS doğrulaması (`preventDefault`), hata mesajı alanın yanında
-- [ ] Başarılı gönderimde geri bildirim
-- [ ] Form taslağı `localStorage`'da saklanır
+- [x] Form: ad (`required`, `minlength`), e-posta (`type="email"`), il seçimi, mesaj
+- [x] Gönderimde JS doğrulaması (`preventDefault`), hata mesajı alanın yanında
+- [x] Başarılı gönderimde geri bildirim
+- [x] Form taslağı `localStorage`'da saklanır
 
 ## 6. Görseller
 - [ ] `img/` klasörü: logo ve favicon
