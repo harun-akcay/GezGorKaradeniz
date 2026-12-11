@@ -1069,6 +1069,14 @@ body:has(.yer-detay[open]) {
   background: #2f6f8f;
 }
 
+.tur-rozeti[data-tur="magara"] {
+  background: #5b4a6b;
+}
+
+.tur-rozeti[data-tur="muze"] {
+  background: #8a4b2a;
+}
+
 .yer-konum {
   font-size: 0.9rem;
   opacity: 0.8;

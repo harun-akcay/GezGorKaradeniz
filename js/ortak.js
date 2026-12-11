@@ -47,7 +47,9 @@ const TUR_ADLARI = {
   gol: "Göl",
   selale: "Şelale",
   doga: "Doğa",
+  magara: "Mağara",
   tarihi: "Tarihi yer",
+  muze: "Müze",
 };
 
 const IL_ILCE_ADLARI_ADRESI = "data/il-ilce-adlari.json";

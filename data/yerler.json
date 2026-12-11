@@ -160,5 +160,473 @@
     "tur": "tarihi",
     "aciklama": "Osmanlı dönemi ahşap konakları ve tarihi çarşısıyla korunmuş eski bir kasaba.",
     "wiki": "Mudurnu"
+  },
+  {
+    "id": "kral-kaya-mezarlari",
+    "ad": "Kral Kaya Mezarları",
+    "il": "amasya",
+    "ilce": "amasya",
+    "tur": "tarihi",
+    "aciklama": "Harşena Dağı'nın eteklerindeki kayalara oyulmuş, Helenistik döneme ait anıt mezarlar.",
+    "wiki": "Kral Kaya Mezarları"
+  },
+  {
+    "id": "amasya-kalesi",
+    "ad": "Amasya Kalesi",
+    "il": "amasya",
+    "ilce": "amasya",
+    "tur": "tarihi",
+    "aciklama": "Harşena Dağı'nın tepesinde, şehre ve Yeşilırmak'a yukarıdan bakan tarihi kale.",
+    "wiki": "Amasya Kalesi"
+  },
+  {
+    "id": "amasya-ii-bayezid-kulliyesi",
+    "ad": "II. Bayezid Külliyesi",
+    "il": "amasya",
+    "ilce": "amasya",
+    "tur": "tarihi",
+    "aciklama": "Yeşilırmak kıyısında, Osmanlı padişahı II. Bayezid'in yaptırdığı cami ve medrese topluluğu.",
+    "wiki": "Amasya İkinci Beyazıt Külliyesi"
+  },
+  {
+    "id": "boraboy-golu",
+    "ad": "Boraboy Gölü",
+    "il": "amasya",
+    "ilce": "tasova",
+    "tur": "gol",
+    "aciklama": "Ormanlarla çevrili, kamp ve yürüyüş için sevilen doğal heyelan set gölü.",
+    "wiki": "Boraboy Gölü"
+  },
+  {
+    "id": "amasra-kalesi",
+    "ad": "Amasra Kalesi",
+    "il": "bartin",
+    "ilce": "amasra",
+    "tur": "tarihi",
+    "aciklama": "Romalıların yaptığı, sonra Bizanslılar ve Cenevizlilerin kullandığı, denize uzanan kale.",
+    "wiki": "Amasra Kalesi"
+  },
+  {
+    "id": "guzelcehisar-bazalt-sutunlari",
+    "ad": "Güzelcehisar Bazalt Sütunları",
+    "il": "bartin",
+    "ilce": "bartin",
+    "tur": "doga",
+    "aciklama": "Volkanik lavların soğumasıyla milyonlarca yıl önce oluşmuş, deniz kıyısındaki sütunlar.",
+    "wiki": "Güzelcehisar Bazalt Sütunları"
+  },
+  {
+    "id": "ulukaya-selalesi",
+    "ad": "Ulukaya Şelalesi",
+    "il": "bartin",
+    "ilce": "ulus",
+    "tur": "selale",
+    "aciklama": "Adını bağlı olduğu Ulukaya köyünden alan, ormanın içindeki doğal şelale.",
+    "wiki": "Ulukaya Şelalesi"
+  },
+  {
+    "id": "bayburt-kalesi",
+    "ad": "Bayburt Kalesi",
+    "il": "bayburt",
+    "ilce": "bayburt",
+    "tur": "tarihi",
+    "aciklama": "Şehre hâkim bir tepenin üzerinde yükselen tarihi kale.",
+    "wiki": "Bayburt Kalesi"
+  },
+  {
+    "id": "aydintepe-yeralti-sehri",
+    "ad": "Aydıntepe Yeraltı Şehri",
+    "il": "bayburt",
+    "ilce": "aydintepe",
+    "tur": "tarihi",
+    "aciklama": "Kayaya oyulmuş dar geçitler ve odalardan oluşan antik yeraltı şehri.",
+    "wiki": "Aydıntepe Yeraltı Şehri"
+  },
+  {
+    "id": "baksi-muzesi",
+    "ad": "Baksı Müzesi",
+    "il": "bayburt",
+    "ilce": "bayburt",
+    "tur": "muze",
+    "aciklama": "Bayraktar köyünde, çağdaş sanatla geleneksel el sanatlarını bir arada sergileyen müze.",
+    "wiki": "Baksı Müzesi"
+  },
+  {
+    "id": "hattusa",
+    "ad": "Hattuşa",
+    "il": "corum",
+    "ilce": "bogazkale",
+    "tur": "tarihi",
+    "aciklama": "Hititlerin başkenti; UNESCO Dünya Mirası Listesi'ndeki antik kent.",
+    "wiki": "Hattuşa"
+  },
+  {
+    "id": "alacahoyuk",
+    "ad": "Alacahöyük",
+    "il": "corum",
+    "ilce": "alaca",
+    "tur": "tarihi",
+    "aciklama": "Dört ayrı kültür evresinin izlerini taşıyan, Sfenksli Kapı'sıyla bilinen höyük.",
+    "wiki": "Alacahöyük"
+  },
+  {
+    "id": "sapinuva",
+    "ad": "Şapinuva",
+    "il": "corum",
+    "ilce": "ortakoy",
+    "tur": "tarihi",
+    "aciklama": "Hititlerin önemli askerî ve idari merkezlerinden biri olan antik yerleşim.",
+    "wiki": "Şapinuva"
+  },
+  {
+    "id": "corum-saat-kulesi",
+    "ad": "Çorum Saat Kulesi",
+    "il": "corum",
+    "ilce": "corum",
+    "tur": "tarihi",
+    "aciklama": "Şehir merkezinin simgesi olan, Osmanlı döneminden kalma saat kulesi.",
+    "wiki": "Çorum Saat Kulesi"
+  },
+  {
+    "id": "guzeldere-selalesi",
+    "ad": "Güzeldere Şelalesi",
+    "il": "duzce",
+    "ilce": "golyaka",
+    "tur": "selale",
+    "aciklama": "Tabiat parkı içinde, yemyeşil ormanla çevrili şelale.",
+    "wiki": "Güzeldere Şelalesi Tabiat Parkı"
+  },
+  {
+    "id": "samandere-selalesi",
+    "ad": "Samandere Şelalesi",
+    "il": "duzce",
+    "ilce": "duzce",
+    "tur": "selale",
+    "aciklama": "Samandere köyünde, tabiat anıtı olarak korunan şelale.",
+    "wiki": "Samandere Şelalesi Tabiat Anıtı"
+  },
+  {
+    "id": "efteni-golu",
+    "ad": "Efteni Gölü",
+    "il": "duzce",
+    "ilce": "duzce",
+    "tur": "gol",
+    "aciklama": "Yaban hayatı koruma alanı olan, sazlıklarla çevrili tatlı su gölü.",
+    "wiki": "Efteni Gölü"
+  },
+  {
+    "id": "akcakoca-kalesi",
+    "ad": "Akçakoca Kalesi",
+    "il": "duzce",
+    "ilce": "akcakoca",
+    "tur": "tarihi",
+    "aciklama": "Akçakoca'nın batısında, denize bakan yüksek bir yarın üzerindeki kale.",
+    "wiki": "Akçakoca Kalesi"
+  },
+  {
+    "id": "giresun-adasi",
+    "ad": "Giresun Adası",
+    "il": "giresun",
+    "ilce": "giresun",
+    "tur": "doga",
+    "aciklama": "Kıyıdan 1,6 km açıkta; Karadeniz'de Türkiye'ye ait iki adadan biri.",
+    "wiki": "Giresun Adası"
+  },
+  {
+    "id": "giresun-kalesi",
+    "ad": "Giresun Kalesi",
+    "il": "giresun",
+    "ilce": "giresun",
+    "tur": "tarihi",
+    "aciklama": "Kentin kuzeyindeki yarımadada, MÖ 2. yüzyılda yapılmış; şehir ve deniz manzaralı kale.",
+    "wiki": "Giresun Kalesi"
+  },
+  {
+    "id": "kumbet-yaylasi",
+    "ad": "Kümbet Yaylası",
+    "il": "giresun",
+    "ilce": "dereli",
+    "tur": "yayla",
+    "aciklama": "Dereli'de, 1640 metre yükseklikteki geniş ve yeşil yayla.",
+    "wiki": "Kümbet Yaylası"
+  },
+  {
+    "id": "bektas-yaylasi",
+    "ad": "Bektaş Yaylası",
+    "il": "giresun",
+    "ilce": "dereli",
+    "tur": "yayla",
+    "aciklama": "Çevre köylerin çarşısı olarak da kullanılan, Dereli'nin yüksek yaylalarından biri.",
+    "wiki": "Bektaş Yaylası"
+  },
+  {
+    "id": "karaca-magarasi",
+    "ad": "Karaca Mağarası",
+    "il": "gumushane",
+    "ilce": "torul",
+    "tur": "magara",
+    "aciklama": "Sarkıt, dikit ve renkli damlataş oluşumlarıyla bilinen mağara.",
+    "wiki": "Karaca Mağarası"
+  },
+  {
+    "id": "limni-golu",
+    "ad": "Limni Gölü",
+    "il": "gumushane",
+    "ilce": "torul",
+    "tur": "gol",
+    "aciklama": "Zigana köyünde, ladin ve sarıçam ormanlarıyla çevrili göl.",
+    "wiki": "Limni Gölü"
+  },
+  {
+    "id": "tomara-selalesi",
+    "ad": "Tomara Şelalesi",
+    "il": "gumushane",
+    "ilce": "siran",
+    "tur": "selale",
+    "aciklama": "Kelkit Çayı'nın kolu olan Tomara Çayı'nın vadisindeki şelale.",
+    "wiki": "Tomara Şelalesi"
+  },
+  {
+    "id": "santa-harabeleri",
+    "ad": "Santa Harabeleri",
+    "il": "gumushane",
+    "ilce": "gumushane",
+    "tur": "tarihi",
+    "aciklama": "Dumanlı köyünde, Osmanlı döneminde madencilikle gelişmiş tarihi yerleşimin kalıntıları.",
+    "wiki": "Santa Harabeleri"
+  },
+  {
+    "id": "safranbolu",
+    "ad": "Safranbolu",
+    "il": "karabuk",
+    "ilce": "safranbolu",
+    "tur": "tarihi",
+    "aciklama": "Osmanlı dönemi ahşap konaklarıyla UNESCO Dünya Mirası Listesi'ndeki tarihi kent.",
+    "wiki": "Safranbolu"
+  },
+  {
+    "id": "yoruk-koyu",
+    "ad": "Yörük Köyü",
+    "il": "karabuk",
+    "ilce": "safranbolu",
+    "tur": "tarihi",
+    "aciklama": "Geleneksel mimarisi korunmuş eski konaklarıyla tarihi köy.",
+    "wiki": "Yörük, Safranbolu"
+  },
+  {
+    "id": "incekaya-su-kemeri",
+    "ad": "İncekaya Su Kemeri",
+    "il": "karabuk",
+    "ilce": "safranbolu",
+    "tur": "tarihi",
+    "aciklama": "Derin bir kanyonun üzerinde, 18. yüzyıldan kalma taş su kemeri.",
+    "wiki": "İncekaya Su Kemeri"
+  },
+  {
+    "id": "kastamonu-kalesi",
+    "ad": "Kastamonu Kalesi",
+    "il": "kastamonu",
+    "ilce": "kastamonu",
+    "tur": "tarihi",
+    "aciklama": "Şehir merkezinin güneybatısında, kente tepeden bakan Orta Çağ kalesi.",
+    "wiki": "Kastamonu Kalesi"
+  },
+  {
+    "id": "mahmut-bey-camii",
+    "ad": "Mahmut Bey Camii",
+    "il": "kastamonu",
+    "ilce": "kastamonu",
+    "tur": "tarihi",
+    "aciklama": "Kasabaköy'de, \"Çivisiz Cami\" diye bilinen, ahşap işçiliğiyle ünlü 1366 tarihli cami.",
+    "wiki": "Mahmut Bey Camii"
+  },
+  {
+    "id": "valla-kanyonu",
+    "ad": "Valla Kanyonu",
+    "il": "kastamonu",
+    "ilce": "pinarbasi",
+    "tur": "doga",
+    "aciklama": "Küre Dağları Millî Parkı içinde, doğa yürüyüşçülerinin sevdiği derin kanyon.",
+    "wiki": "Valla Kanyonu"
+  },
+  {
+    "id": "kure-daglari-milli-parki",
+    "ad": "Küre Dağları Millî Parkı",
+    "il": "kastamonu",
+    "ilce": "pinarbasi",
+    "tur": "doga",
+    "aciklama": "Kanyonları, mağaraları ve geniş ormanlarıyla bilinen millî park.",
+    "wiki": "Küre Dağları Millî Parkı"
+  },
+  {
+    "id": "boztepe",
+    "ad": "Boztepe",
+    "il": "ordu",
+    "ilce": "altinordu",
+    "tur": "doga",
+    "aciklama": "Şehre ve denize tepeden bakan, teleferikle çıkılabilen seyir tepesi.",
+    "wiki": "Boztepe, Altınordu"
+  },
+  {
+    "id": "yason-burnu",
+    "ad": "Yason Burnu",
+    "il": "ordu",
+    "ilce": "persembe",
+    "tur": "tarihi",
+    "aciklama": "Üzerinde tarihi Yason Kilisesi bulunan, denize uzanan burun.",
+    "wiki": "Yason Burnu"
+  },
+  {
+    "id": "ulugol",
+    "ad": "Ulugöl",
+    "il": "ordu",
+    "ilce": "golkoy",
+    "tur": "gol",
+    "aciklama": "Ormanla çevrili, sakin bir heyelan set gölü.",
+    "wiki": "Ulugöl"
+  },
+  {
+    "id": "amisos-tepesi",
+    "ad": "Amisos Tepesi",
+    "il": "samsun",
+    "ilce": "ilkadim",
+    "tur": "tarihi",
+    "aciklama": "Antik Amisos kentinin tümülüslerinin bulunduğu, teleferikle çıkılan seyir tepesi.",
+    "wiki": "Amisos Tepesi"
+  },
+  {
+    "id": "bandirma-vapuru",
+    "ad": "Bandırma Vapuru Müzesi",
+    "il": "samsun",
+    "ilce": "ilkadim",
+    "tur": "muze",
+    "aciklama": "Atatürk'ün 19 Mayıs 1919'da Samsun'a geldiği vapurun müze olarak sergilenen benzeri.",
+    "wiki": "Bandırma Vapuru"
+  },
+  {
+    "id": "sahinkaya-kanyonu",
+    "ad": "Şahinkaya Kanyonu",
+    "il": "samsun",
+    "ilce": "vezirkopru",
+    "tur": "doga",
+    "aciklama": "Altınkaya Barajı'nda, tekneyle gezilen derin kanyon.",
+    "wiki": "Şahinkaya Kanyonu"
+  },
+  {
+    "id": "ladik-golu",
+    "ad": "Ladik Gölü",
+    "il": "samsun",
+    "ilce": "ladik",
+    "tur": "gol",
+    "aciklama": "Ladik ilçe merkezinin doğusunda, sazlıklarla çevrili göl.",
+    "wiki": "Ladik Gölü"
+  },
+  {
+    "id": "sinop-cezaevi",
+    "ad": "Tarihî Sinop Cezaevi",
+    "il": "sinop",
+    "ilce": "sinop",
+    "tur": "muze",
+    "aciklama": "\"Anadolu'nun Alcatraz'ı\" diye anılan, 1999'da kapatılıp ziyarete açılan tarihi cezaevi.",
+    "wiki": "Tarihî Sinop Cezaevi"
+  },
+  {
+    "id": "sinop-kalesi",
+    "ad": "Sinop Kalesi",
+    "il": "sinop",
+    "ilce": "sinop",
+    "tur": "tarihi",
+    "aciklama": "MÖ 7. yüzyılda kenti korumak için yarımada üzerine kurulmuş kale.",
+    "wiki": "Sinop Kalesi"
+  },
+  {
+    "id": "hamsilos",
+    "ad": "Hamsilos Koyu",
+    "il": "sinop",
+    "ilce": "sinop",
+    "tur": "doga",
+    "aciklama": "İnceburun yakınında, yeşil tepelerle çevrili sakin koy.",
+    "wiki": "Hamsilos"
+  },
+  {
+    "id": "inceburun",
+    "ad": "İnceburun",
+    "il": "sinop",
+    "ilce": "sinop",
+    "tur": "doga",
+    "aciklama": "Anadolu'nun en kuzey noktası; deniz feneriyle bilinen burun.",
+    "wiki": "İnceburun"
+  },
+  {
+    "id": "tatlica-selaleleri",
+    "ad": "Tatlıca Şelaleleri",
+    "il": "sinop",
+    "ilce": "erfelek",
+    "tur": "selale",
+    "aciklama": "Tatlıca köyü yakınında, art arda dizilmiş çok sayıda küçük şelale.",
+    "wiki": "Tatlıca Şelaleleri"
+  },
+  {
+    "id": "ballica-magarasi",
+    "ad": "Ballıca Mağarası",
+    "il": "tokat",
+    "ilce": "pazar",
+    "tur": "magara",
+    "aciklama": "Damlataş oluşumlarıyla ünlü, tabiat parkı içindeki mağara.",
+    "wiki": "Ballıca Mağarası"
+  },
+  {
+    "id": "tokat-kalesi",
+    "ad": "Tokat Kalesi",
+    "il": "tokat",
+    "ilce": "tokat",
+    "tur": "tarihi",
+    "aciklama": "Şehrin ortasındaki kayalık tepe üzerinde yükselen tarihi kale.",
+    "wiki": "Tokat Kalesi"
+  },
+  {
+    "id": "tokat-gok-medrese",
+    "ad": "Gök Medrese",
+    "il": "tokat",
+    "ilce": "tokat",
+    "tur": "tarihi",
+    "aciklama": "1277'de yapılan, çinileriyle bilinen Anadolu Selçuklu medresesi.",
+    "wiki": "Gök Medrese (Tokat)"
+  },
+  {
+    "id": "zile-kalesi",
+    "ad": "Zile Kalesi",
+    "il": "tokat",
+    "ilce": "zile",
+    "tur": "tarihi",
+    "aciklama": "Zile merkezinde bir höyük üzerinde, ovaya hâkim tarihi kale.",
+    "wiki": "Zile Kalesi"
+  },
+  {
+    "id": "gokgol-magarasi",
+    "ad": "Gökgöl Mağarası",
+    "il": "zonguldak",
+    "ilce": "zonguldak",
+    "tur": "magara",
+    "aciklama": "Şehir çıkışında, sarkıt ve dikitleriyle bilinen büyük damlataş mağarası.",
+    "wiki": "Gökgöl Mağarası"
+  },
+  {
+    "id": "cehennemagzi-magaralari",
+    "ad": "Cehennemağzı Mağaraları",
+    "il": "zonguldak",
+    "ilce": "eregli",
+    "tur": "magara",
+    "aciklama": "Ereğli merkezinde, antik çağ efsanelerine konu olmuş mağaralar.",
+    "wiki": "Cehennemağzı Mağarası"
+  },
+  {
+    "id": "filyos-tios",
+    "ad": "Filyos (Tios) Antik Kenti",
+    "il": "zonguldak",
+    "ilce": "caycuma",
+    "tur": "tarihi",
+    "aciklama": "Filyos beldesinde, kazıları süren antik liman kenti.",
+    "wiki": "Tieion"
   }
 ]
