@@ -24,11 +24,11 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [ ] İlin anlık hava durumu (Open-Meteo API, anahtarsız)
 
 ## 4. Gezilecek Yerler sayfası (`yerler.html`)
-- [ ] Yer kartları `data/yerler.json`'dan `createElement` ile (`article`, görsel, `alt`)
-- [ ] Fotoğraf ve özet Wikipedia API'den; yükleniyor ve hata durumları
-- [ ] Karta tıklayınca aynı detay penceresi açılsın (yerDetayiniAc, js/ortak.js)
-- [ ] İl ve türe göre filtre + arama kutusu
-- [ ] Favori düğmesi (`localStorage`) ve "Sadece favoriler" filtresi
+- [x] Yer kartları `data/yerler.json`'dan `createElement` ile (`article`, görsel, `alt`)
+- [x] Fotoğraf ve özet Wikipedia API'den; yükleniyor ve hata durumları
+- [x] Karta tıklayınca aynı detay penceresi açılsın (yerDetayiniAc, js/ortak.js)
+- [x] İl ve türe göre filtre + arama kutusu
+- [x] Favori düğmesi (`localStorage`) ve "Sadece favoriler" filtresi
 
 ## 5. İletişim / Yer öner sayfası (`iletisim.html`)
 - [ ] Form: ad (`required`, `minlength`), e-posta (`type="email"`), il seçimi, mesaj

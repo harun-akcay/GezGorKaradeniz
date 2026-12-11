@@ -50,6 +50,43 @@ const TUR_ADLARI = {
   tarihi: "Tarihi yer",
 };
 
+const IL_ILCE_ADLARI_ADRESI = "data/il-ilce-adlari.json";
+
+/* ---------- Favoriler (localStorage) ---------- */
+
+const FAVORI_ANAHTARI = "gezgor-favoriler";
+
+// Favori yerlerin id listesini okur; kayıt yoksa ya da bozuksa boş liste döner
+function favorileriOku() {
+  try {
+    const kayit = JSON.parse(localStorage.getItem(FAVORI_ANAHTARI));
+    return Array.isArray(kayit) ? kayit : [];
+  } catch {
+    return [];
+  }
+}
+
+function favoriMi(yerId) {
+  return favorileriOku().includes(yerId);
+}
+
+// Yer favorideyse çıkarır, değilse ekler; yeni durumu döner (true = favoride)
+function favoriDegistir(yerId) {
+  const favoriler = favorileriOku();
+  const sira = favoriler.indexOf(yerId);
+  if (sira === -1) {
+    favoriler.push(yerId);
+  } else {
+    favoriler.splice(sira, 1);
+  }
+  try {
+    localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify(favoriler));
+  } catch {
+    // Kaydedilemezse favori sadece bu sayfa açıkken geçerli olur
+  }
+  return sira === -1;
+}
+
 /* ---------- Wikipedia API (anahtarsız, ücretsiz) ---------- */
 
 const WIKI_OZET_ADRESI = "https://tr.wikipedia.org/api/rest_v1/page/summary/";

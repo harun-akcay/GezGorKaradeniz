@@ -12,6 +12,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/ortak.js"></script>
+  <script src="js/yerler.js" defer></script>
 </head>
 <body>
   <header class="site-baslik">
@@ -39,14 +40,49 @@
       <p>Yaylalar, göller, şelaleler ve tarihi yerler; ile ve türe göre süz, beğendiklerini favorilerine ekle.</p>
     </section>
 
-    <section class="icerik" aria-label="Sayfa içeriği">
-      <p class="yakinda">Bu sayfa hazırlanıyor.</p>
-    </section>
+    <div class="yerler-sayfasi">
+      <section class="suzgecler" aria-labelledby="suzgec-baslik">
+        <h2 id="suzgec-baslik" class="gorunmez">Süzgeçler</h2>
+
+        <div class="suzgec-satiri">
+          <div class="alan">
+            <label for="yer-ara">Ara</label>
+            <input id="yer-ara" type="search" placeholder="Örn. göl, Uzungöl, Rize" autocomplete="off">
+          </div>
+          <div class="alan">
+            <label for="il-secimi">İl</label>
+            <select id="il-secimi">
+              <option value="">Tüm iller</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="tur-secimi">
+          <legend>Tür</legend>
+          <div id="tur-dugmeleri" class="tur-dugmeleri"></div>
+        </fieldset>
+
+        <div class="suzgec-alt">
+          <label class="onay-kutusu">
+            <input id="sadece-favoriler" type="checkbox">
+            Sadece favorilerim <span id="favori-sayisi" class="yer-sayisi">0</span>
+          </label>
+          <button id="suzgecleri-temizle" class="metin-dugme" type="button">Süzgeçleri temizle</button>
+        </div>
+      </section>
+
+      <section class="sonuclar" aria-labelledby="sonuc-baslik">
+        <h2 id="sonuc-baslik" class="gorunmez">Gezilecek yerler listesi</h2>
+        <p id="sonuc-durum" class="sonuc-durum" role="status" aria-live="polite">Yerler yükleniyor…</p>
+        <ul id="yer-kartlari" class="yer-kartlari"></ul>
+      </section>
+    </div>
   </main>
 
   <footer class="site-alt">
     <p>CEN303 Web Mobil Programlama final projesi. Harita verisi:
-      <a href="https://github.com/aakutlu/tr-svg-maps">aakutlu/tr-svg-maps</a></p>
+      <a href="https://github.com/aakutlu/tr-svg-maps">aakutlu/tr-svg-maps</a>.
+      Fotoğraflar ve özetler: <a href="https://tr.wikipedia.org">Vikipedi</a> (CC BY-SA).</p>
   </footer>
 </body>
 </html>
