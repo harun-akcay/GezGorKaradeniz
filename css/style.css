@@ -112,11 +112,28 @@ a {
 }
 
 .marka {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-right: auto;
   font-family: var(--yazi-baslik);
   font-weight: 700;
   font-size: 1.15rem;
   text-decoration: none;
+}
+
+.marka-logo {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+  transition: transform 300ms ease;
+}
+
+.marka:hover .marka-logo,
+.marka:focus-visible .marka-logo {
+  transform: rotate(-6deg) scale(1.06);
 }
 
 .ikon-dugme {

@@ -37,7 +37,7 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [x] Form taslağı `localStorage`'da saklanır
 
 ## 6. Görseller
-- [ ] `img/` klasörü: logo ve favicon
+- [x] `img/` klasörü: logo ve favicon (SVG, elle çizildi)
 
 ## 7. Son kontroller
 - [ ] Telefon, tablet ve masaüstünde test
