@@ -1,0 +1,164 @@
+[
+  {
+    "id": "sumela-manastiri",
+    "ad": "Sümela Manastırı",
+    "il": "trabzon",
+    "ilce": "macka",
+    "tur": "tarihi",
+    "aciklama": "Altındere Vadisi'nde sarp bir kayalığın yamacına kurulmuş, freskleriyle ünlü tarihi manastır.",
+    "wiki": "Sümela Manastırı"
+  },
+  {
+    "id": "uzungol",
+    "ad": "Uzungöl",
+    "il": "trabzon",
+    "ilce": "caykara",
+    "tur": "gol",
+    "aciklama": "Ormanlık dağların arasında, ahşap evlerle çevrili, bölgenin en bilinen göllerinden biri.",
+    "wiki": "Uzungöl"
+  },
+  {
+    "id": "trabzon-ayasofya",
+    "ad": "Trabzon Ayasofya",
+    "il": "trabzon",
+    "ilce": "ortahisar",
+    "tur": "tarihi",
+    "aciklama": "Trabzon İmparatorluğu döneminde, 13. yüzyılda yapılan; duvar resimleriyle tanınan tarihi yapı.",
+    "wiki": "Ayasofya (Trabzon)"
+  },
+  {
+    "id": "trabzon-ataturk-kosku",
+    "ad": "Atatürk Köşkü",
+    "il": "trabzon",
+    "ilce": "ortahisar",
+    "tur": "tarihi",
+    "aciklama": "Soğuksu sırtlarında, bahçesi ve mimarisiyle dikkat çeken, bugün müze olarak gezilen köşk.",
+    "wiki": "Trabzon Atatürk Köşkü"
+  },
+  {
+    "id": "hidirnebi-yaylasi",
+    "ad": "Hıdırnebi Yaylası",
+    "il": "trabzon",
+    "ilce": "akcaabat",
+    "tur": "yayla",
+    "aciklama": "Bulutların üstünde kalan manzarası ve yayla şenlikleriyle bilinen yayla.",
+    "wiki": "Hıdırnebi Yaylası"
+  },
+  {
+    "id": "ayder-yaylasi",
+    "ad": "Ayder Yaylası",
+    "il": "rize",
+    "ilce": "camlihemsin",
+    "tur": "yayla",
+    "aciklama": "Kaçkar Dağları'nın eteğinde, şelaleleri ve kaplıcasıyla ünlü yayla.",
+    "wiki": "Ayder Yaylası"
+  },
+  {
+    "id": "zil-kale",
+    "ad": "Zil Kale",
+    "il": "rize",
+    "ilce": "camlihemsin",
+    "tur": "tarihi",
+    "aciklama": "Fırtına Vadisi'ne hâkim bir kaya üzerinde, ormanın içinde yükselen ortaçağ kalesi.",
+    "wiki": "Zilkale"
+  },
+  {
+    "id": "firtina-vadisi",
+    "ad": "Fırtına Vadisi",
+    "il": "rize",
+    "ilce": "camlihemsin",
+    "tur": "doga",
+    "aciklama": "Taş kemer köprüleri, rafting parkuru ve yemyeşil ormanlarıyla bilinen vadi.",
+    "wiki": "Fırtına Deresi"
+  },
+  {
+    "id": "pokut-yaylasi",
+    "ad": "Pokut Yaylası",
+    "il": "rize",
+    "ilce": "camlihemsin",
+    "tur": "yayla",
+    "aciklama": "Ahşap yayla evleri ve sis denizinin üstündeki manzarasıyla fotoğrafçıların gözdesi.",
+    "wiki": "Pokut Yaylası"
+  },
+  {
+    "id": "rize-kalesi",
+    "ad": "Rize Kalesi",
+    "il": "rize",
+    "ilce": "rize",
+    "tur": "tarihi",
+    "aciklama": "Şehre ve denize tepeden bakan, çay bahçeleriyle çevrili tarihi kale.",
+    "wiki": "Rize Kalesi"
+  },
+  {
+    "id": "borcka-karagol",
+    "ad": "Borçka Karagöl",
+    "il": "artvin",
+    "ilce": "borcka",
+    "tur": "gol",
+    "aciklama": "Ladin ve kayın ormanlarıyla çevrili, tabiat parkı içindeki sakin dağ gölü.",
+    "wiki": "Karagöl (Borçka)"
+  },
+  {
+    "id": "hatila-vadisi",
+    "ad": "Hatila Vadisi Millî Parkı",
+    "il": "artvin",
+    "ilce": "artvin",
+    "tur": "doga",
+    "aciklama": "Derin kanyonları ve zengin bitki örtüsüyle şehir merkezine yakın millî park.",
+    "wiki": "Hatila Vadisi Millî Parkı"
+  },
+  {
+    "id": "sahara-milli-parki",
+    "ad": "Karagöl-Sahara Millî Parkı",
+    "il": "artvin",
+    "ilce": "savsat",
+    "tur": "doga",
+    "aciklama": "Şavşat'ta, Şavşat Karagöl'ü ve geniş yaylalarıyla bilinen millî park.",
+    "wiki": "Karagöl-Sahara Millî Parkı"
+  },
+  {
+    "id": "artvin-kalesi",
+    "ad": "Artvin Kalesi",
+    "il": "artvin",
+    "ilce": "artvin",
+    "tur": "tarihi",
+    "aciklama": "Çoruh Nehri kıyısında, kayalık bir tepe üzerine kurulmuş tarihi kale.",
+    "wiki": "Artvin Kalesi"
+  },
+  {
+    "id": "abant-golu",
+    "ad": "Abant Gölü",
+    "il": "bolu",
+    "ilce": "mudurnu",
+    "tur": "gol",
+    "aciklama": "Çam ormanlarıyla çevrili, etrafında yürüyüş yolu bulunan ünlü heyelan set gölü.",
+    "wiki": "Abant Gölü"
+  },
+  {
+    "id": "yedigoller",
+    "ad": "Yedigöller Millî Parkı",
+    "il": "bolu",
+    "ilce": "bolu",
+    "tur": "gol",
+    "aciklama": "Birbirine bağlı yedi gölü ve sonbaharda renklenen ormanıyla bilinen millî park.",
+    "wiki": "Yedigöller Millî Parkı"
+  },
+  {
+    "id": "golcuk-golu",
+    "ad": "Gölcük Gölü",
+    "il": "bolu",
+    "ilce": "bolu",
+    "tur": "gol",
+    "aciklama": "Şehir merkezine yakın, göl kenarında piknik ve yürüyüş alanı.",
+    "wiki": "Gölcük Gölü (Bolu)"
+  },
+  {
+    "id": "mudurnu",
+    "ad": "Mudurnu Tarihi Çarşısı",
+    "il": "bolu",
+    "ilce": "mudurnu",
+    "tur": "tarihi",
+    "aciklama": "Osmanlı dönemi ahşap konakları ve tarihi çarşısıyla korunmuş eski bir kasaba.",
+    "wiki": "Mudurnu"
+  }
+]

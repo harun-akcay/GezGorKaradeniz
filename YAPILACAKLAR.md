@@ -12,9 +12,9 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [x] Ortak kodlar `js/ortak.js` dosyasında
 
 ## 2. Gezilecek yer verisi
-- [ ] `data/yerler.json`: her yer için ad, il, ilçe, tür (yayla, göl, şelale, tarihi…), kısa açıklama, Wikipedia sayfa adı
-- [ ] Önce birkaç il ile dene, Wikipedia API'den fotoğraf ve özet geliyor mu kontrol et
-- [ ] 18 ilin hepsini doldur (Harun listeyi kontrol eder: doğru mu, eksik mi)
+- [x] `data/yerler.json`: her yer için ad, il, ilçe, tür (yayla, göl, şelale, tarihi…), kısa açıklama, Wikipedia sayfa adı
+- [x] Önce birkaç il ile dene, Wikipedia API'den fotoğraf ve özet geliyor mu kontrol et
+- [ ] 18 ilin hepsini doldur (şu an: Trabzon, Rize, Artvin, Bolu) (Harun listeyi kontrol eder: doğru mu, eksik mi)
 
 ## 3. Harita sayfası (`index.html`)
 - [ ] İl panelinde o ilin gezilecek yerleri
