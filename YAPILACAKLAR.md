@@ -6,10 +6,10 @@ Kural: Sadece HTML + CSS + JavaScript. Kütüphane yok (Bootstrap, Tailwind, jQu
 Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 
 ## 1. Ortak yapı (tüm sayfalar)
-- [ ] Ortak menüde tüm sayfaların bağlantıları (Harita, Gezilecek Yerler, İletişim)
-- [ ] Mobilde açılıp kapanan menü (hamburger düğmesi, `classList`)
-- [ ] Karanlık mod düğmesi, tercih `localStorage`'da saklanır
-- [ ] Ortak kodlar `js/ortak.js` dosyasında
+- [x] Ortak menüde tüm sayfaların bağlantıları (Harita, Gezilecek Yerler, İletişim)
+- [x] Mobilde açılıp kapanan menü (hamburger düğmesi, `classList`)
+- [x] Karanlık mod düğmesi, tercih `localStorage`'da saklanır
+- [x] Ortak kodlar `js/ortak.js` dosyasında
 
 ## 2. Gezilecek yer verisi
 - [ ] `data/yerler.json`: her yer için ad, il, ilçe, tür (yayla, göl, şelale, tarihi…), kısa açıklama, Wikipedia sayfa adı

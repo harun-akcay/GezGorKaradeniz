@@ -14,9 +14,14 @@
   --sis: #edf2f0;
   --findik: #b4701f;
   --murekkep: #13242b;
-  --kagit: #ffffff;
+  --kagit: #ffffff; /* koyu zemin üstündeki beyaz yazı */
+  --yuzey: #ffffff; /* kart, panel ve harita zemini */
+  --soluk-acik: #d5e4e6; /* koyu zemin üstündeki ikincil yazı */
   --cizgi: #cfdad6;
+  --kenar-koyu: #8fa39d;
   --hata: #a3281e;
+  --basari: #2e6b45;
+  color-scheme: light;
 
   --yazi-baslik: "Bricolage Grotesque", "Segoe UI", sans-serif;
   --yazi-govde: "Figtree", "Segoe UI", sans-serif;
@@ -27,6 +32,20 @@
   --bosluk-4: 2.5rem;
   --kose: 6px;
   --gecis: 180ms ease;
+}
+
+/* Karanlık mod: js/ortak.js <html> öğesine "karanlik" sınıfını ekler */
+:root.karanlik {
+  --deniz: #0a2a36;
+  --deniz-acik: #2a6f86;
+  --sis: #0f1b1f;
+  --murekkep: #e2ebe9;
+  --yuzey: #17272d;
+  --cizgi: #2c3f45;
+  --kenar-koyu: #5f7c82;
+  --hata: #ff8f80;
+  --basari: #8fd19e;
+  color-scheme: dark;
 }
 
 /* ---------- 2) Temel ---------- */
@@ -81,41 +100,113 @@ a {
 }
 
 /* ---------- 3) Üst bölüm (deniz) ---------- */
+/* Telefonda: marka, tema ve menü düğmeleri tek satırda; menü altta açılır */
 .site-baslik {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--bosluk-2);
+  gap: var(--bosluk-1);
   padding: var(--bosluk-2);
   background: var(--deniz);
   color: var(--kagit);
 }
 
 .marka {
+  margin-right: auto;
   font-family: var(--yazi-baslik);
   font-weight: 700;
   font-size: 1.15rem;
   text-decoration: none;
 }
 
+.ikon-dugme {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--kagit);
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--kose);
+  transition: background var(--gecis), border-color var(--gecis);
+}
+
+.ikon-dugme:hover,
+.ikon-dugme:focus-visible {
+  background: var(--deniz-acik);
+  border-color: var(--kagit);
+}
+
+.ikon-dugme svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Tema düğmesi: açık modda ay, karanlık modda güneş görünür */
+.ikon-gunes,
+.karanlik .ikon-ay {
+  display: none;
+}
+
+.karanlik .ikon-gunes {
+  display: block;
+}
+
+/* Menü düğmesi: açıkken üç çizgi yerine çarpı */
+.ikon-kapat,
+.menu-dugmesi[aria-expanded="true"] .ikon-ac {
+  display: none;
+}
+
+.menu-dugmesi[aria-expanded="true"] .ikon-kapat {
+  display: block;
+}
+
+/* Kapalı menü: 0 yükseklikten tam yüksekliğe kayarak açılır */
+.ana-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  flex-basis: 100%;
+  visibility: hidden;
+  transition: grid-template-rows 250ms ease, visibility 250ms;
+}
+
+.ana-menu.acik {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
 .menu {
   display: flex;
-  gap: var(--bosluk-2);
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .menu a {
-  padding: 0.35rem 0.1rem;
+  display: block;
+  padding: 0.7rem 0.25rem;
   text-decoration: none;
   border-bottom: 2px solid transparent;
-  transition: border-color var(--gecis);
+  transition: border-color var(--gecis), color var(--gecis);
+}
+
+.menu li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.12);
 }
 
 .menu a:hover,
+.menu a:focus-visible,
 .menu a[aria-current="page"] {
   border-bottom-color: var(--kagit);
+}
+
+.menu a[aria-current="page"] {
+  font-weight: 600;
 }
 
 .giris {
@@ -135,7 +226,7 @@ a {
   max-width: 44ch;
   margin-top: var(--bosluk-2);
   font-size: 1.1rem;
-  color: #d5e4e6;
+  color: var(--soluk-acik);
 }
 
 /* ---------- 4) Harita ---------- */
@@ -154,7 +245,7 @@ a {
 .harita-cerceve {
   position: relative;
   aspect-ratio: 3 / 2;
-  background: var(--kagit);
+  background: var(--yuzey);
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
   overflow: hidden;
@@ -168,7 +259,7 @@ a {
 
 .il,
 .ilce {
-  stroke: var(--kagit);
+  stroke: var(--yuzey);
   stroke-width: 1.5px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -261,7 +352,7 @@ a {
   gap: var(--bosluk-1);
   padding: var(--bosluk-2);
   text-align: center;
-  background: var(--kagit);
+  background: var(--yuzey);
 }
 
 .durum.hata,
@@ -315,7 +406,7 @@ button {
 
 .il-detay {
   padding: var(--bosluk-2);
-  background: var(--kagit);
+  background: var(--yuzey);
   border-left: 4px solid var(--yayla);
   border-radius: var(--kose);
 }
@@ -376,8 +467,8 @@ button {
   padding: 0.6rem 0.75rem;
   font: inherit;
   color: var(--murekkep);
-  background: var(--kagit);
-  border: 1px solid #8fa39d;
+  background: var(--yuzey);
+  border: 1px solid var(--kenar-koyu);
   border-radius: var(--kose);
   transition: border-color var(--gecis);
 }
@@ -404,7 +495,7 @@ button {
   width: 100%;
   padding: 0.55rem 0.7rem;
   text-align: left;
-  background: var(--kagit);
+  background: var(--yuzey);
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
   transition: border-color var(--gecis), background var(--gecis);
@@ -425,12 +516,26 @@ button {
   opacity: 0.7;
 }
 
+/* Henüz hazırlanan sayfalar için geçici içerik kutusu */
+.icerik {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--bosluk-3) var(--bosluk-2);
+}
+
+.yakinda {
+  padding: var(--bosluk-3);
+  background: var(--yuzey);
+  border: 1px dashed var(--kenar-koyu);
+  border-radius: var(--kose);
+}
+
 /* ---------- 6) Alt bölüm ---------- */
 .site-alt {
   margin-top: var(--bosluk-4);
   padding: var(--bosluk-3) var(--bosluk-2);
   font-size: 0.92rem;
-  color: #d5e4e6;
+  color: var(--soluk-acik);
   background: var(--deniz);
 }
 
@@ -444,6 +549,40 @@ button {
   .site-alt {
     padding-left: var(--bosluk-3);
     padding-right: var(--bosluk-3);
+  }
+
+  /* Tablet ve üstünde menü her zaman açık ve yatay */
+  .menu-dugmesi {
+    display: none;
+  }
+
+  .ana-menu {
+    order: 2;
+    flex-basis: auto;
+    grid-template-rows: 1fr;
+    visibility: visible;
+    margin-right: var(--bosluk-2);
+  }
+
+  .marka {
+    order: 1;
+  }
+
+  .tema-dugmesi {
+    order: 3;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: var(--bosluk-3);
+  }
+
+  .menu li + li {
+    border-top: 0;
+  }
+
+  .menu a {
+    padding: 0.35rem 0.1rem;
   }
 
   .harita-cerceve {
