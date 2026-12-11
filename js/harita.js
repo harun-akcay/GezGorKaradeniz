@@ -3,6 +3,10 @@
    - İlleri data/iller.json dosyasından çeker ve SVG olarak çizer
    - Bir ile tıklanınca harita o ile yaklaşır, ilçeleri yüklenir
    - Arama kutusu il listesini ve haritayı süzer
+   - Gezilecek yerleri data/yerler.json'dan çeker; seçili ilin (ya da
+     ilçenin) yerlerini Wikipedia fotoğraflarıyla panelde listeler
+   Ortak fonksiyonlar (wikiOzetiGetir, yerFotografiOlustur, TUR_ADLARI)
+   js/ortak.js dosyasındadır.
    ========================================================== */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -21,7 +25,8 @@ const ilAdi = document.getElementById("il-adi");
 const ilOzet = document.getElementById("il-ozet");
 const ilceDurum = document.getElementById("ilce-durum");
 const ilceListesi = document.getElementById("ilce-listesi");
-const seciliIlceYazisi = document.getElementById("secili-ilce");
+const yerDurum = document.getElementById("yer-durum");
+const yerListesi = document.getElementById("yer-listesi");
 const aramaKutusu = document.getElementById("il-ara");
 const aramaSonucu = document.getElementById("arama-sonucu");
 const ilListesi = document.getElementById("il-listesi");
@@ -30,7 +35,11 @@ const azHareket = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Durum
 let iller = [];
+let yerler = [];
+let yerlerYuklenemedi = false;
 let seciliIlId = null;
+let seciliIlceId = null;
+let ilceAdlari = {}; // seçili ilin ilçeleri: { caykara: "Çaykara", ... }
 let tumBolgeKutusu = [348, -44, 944, 290]; // [x, y, genişlik, yükseklik]
 let mevcutKutu = tumBolgeKutusu.slice();
 let animasyonNo = 0;
@@ -95,10 +104,28 @@ function kutuyaGit(hedef) {
 
 /* ---------- İlleri yükleme ve çizme ---------- */
 
+// Yerler yüklenemese de harita çalışmaya devam eder; sadece panelde uyarı çıkar
+async function yerleriYukle() {
+  try {
+    const yanit = await fetch(YERLER_ADRESI);
+    if (!yanit.ok) {
+      throw new Error("Sunucu yanıtı: " + yanit.status);
+    }
+    yerler = await yanit.json();
+    yerlerYuklenemedi = false;
+  } catch (hata) {
+    console.error("Gezilecek yerler yüklenemedi:", hata);
+    yerlerYuklenemedi = true;
+  }
+}
+
 async function illeriYukle() {
   haritaDurum.hidden = false;
   haritaDurum.classList.remove("hata");
   haritaDurum.textContent = "Harita yükleniyor…";
+
+  // İllerle aynı anda yerleri de istemeye başla
+  const yerlerHazir = yerler.length > 0 ? Promise.resolve() : yerleriYukle();
 
   try {
     const yanit = await fetch(ILLER_ADRESI);
@@ -112,6 +139,7 @@ async function illeriYukle() {
     ilListesiniCiz(iller);
     haritaDurum.hidden = true;
 
+    await yerlerHazir;
     adrestekiIliAc();
   } catch (hata) {
     console.error("İller yüklenemedi:", hata);
@@ -226,7 +254,9 @@ function ilSec(ilId) {
 
   icerigiTemizle(katmanIlceler);
   icerigiTemizle(ilceListesi);
-  seciliIlceYazisi.textContent = "";
+  seciliIlceId = null;
+  ilceAdlari = {};
+  yerListesiniCiz();
   ilAdi.textContent = il.ad;
   ilOzet.textContent = "Plaka kodu " + il.plaka + ".";
   ilDetay.hidden = false;
@@ -255,6 +285,8 @@ async function ilceleriYukle(il) {
     ilceleriCiz(il, veri);
     ilOzet.textContent = "Plaka kodu " + il.plaka + ", " + veri.ilceler.length + " ilçe.";
     ilceDurum.textContent = "";
+    // Artık ilçe adları biliniyor; yer kartlarına ilçe adını da yaz
+    yerListesiniCiz();
   } catch (hata) {
     console.error("İlçeler yüklenemedi:", hata);
     if (seciliIlId !== il.id) {
@@ -279,18 +311,23 @@ function ilceleriCiz(il, veri) {
   });
 
   const siraliIlceler = veri.ilceler.slice().sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+  const ilinYerleri = yerler.filter((yer) => yer.il === il.id);
 
   for (const ilce of siraliIlceler) {
+    ilceAdlari[ilce.id] = ilce.ad;
+    const yerSayisi = ilinYerleri.filter((yer) => yer.ilce === ilce.id).length;
+    const yerEki = yerSayisi > 0 ? ", " + yerSayisi + " gezilecek yer" : "";
+
     const yol = svgOgesi("path", {
       d: ilce.d,
-      class: "ilce",
+      class: yerSayisi > 0 ? "ilce yer-var" : "ilce",
       "data-id": ilce.id,
       tabindex: "0",
       role: "button",
-      "aria-label": ilce.ad + " ilçesi",
+      "aria-label": ilce.ad + " ilçesi" + yerEki,
     });
     const ipucu = document.createElementNS(SVG_NS, "title");
-    ipucu.textContent = ilce.ad;
+    ipucu.textContent = ilce.ad + yerEki;
     yol.appendChild(ipucu);
     grup.appendChild(yol);
 
@@ -300,6 +337,15 @@ function ilceleriCiz(il, veri) {
     dugme.dataset.id = ilce.id;
     dugme.setAttribute("aria-pressed", "false");
     dugme.textContent = ilce.ad;
+    // Gezilecek yeri olan ilçenin düğmesinde yer sayısı görünür
+    if (yerSayisi > 0) {
+      dugme.classList.add("yer-var");
+      const sayi = document.createElement("span");
+      sayi.className = "yer-sayisi";
+      sayi.textContent = yerSayisi;
+      sayi.setAttribute("aria-label", yerSayisi + " gezilecek yer");
+      dugme.appendChild(sayi);
+    }
     satir.appendChild(dugme);
     ilceListesi.appendChild(satir);
   }
@@ -335,7 +381,68 @@ function ilceSec(ilceId) {
     const secili = !zatenSecili && digerDugme.dataset.id === ilceId;
     digerDugme.setAttribute("aria-pressed", String(secili));
   }
-  seciliIlceYazisi.textContent = zatenSecili ? "" : "Seçili ilçe: " + dugme.textContent;
+  // Aynı ilçeye ikinci kez dokununca seçim kalkar, ilin tüm yerleri görünür
+  seciliIlceId = zatenSecili ? null : ilceId;
+  yerListesiniCiz();
+}
+
+/* ---------- Gezilecek yerler paneli ---------- */
+
+// Seçili ilin yerlerini listeler; bir ilçe seçiliyse sadece o ilçenin yerlerini
+function yerListesiniCiz() {
+  icerigiTemizle(yerListesi);
+  yerDurum.classList.remove("hata");
+
+  if (yerlerYuklenemedi) {
+    yerDurum.classList.add("hata");
+    yerDurum.textContent = "Gezilecek yerler yüklenemedi. Sayfayı yenileyip tekrar dene.";
+    return;
+  }
+
+  const ilinYerleri = yerler.filter((yer) => yer.il === seciliIlId);
+  const gosterilecekler = seciliIlceId === null
+    ? ilinYerleri
+    : ilinYerleri.filter((yer) => yer.ilce === seciliIlceId);
+  const ilceAdi = ilceAdlari[seciliIlceId];
+
+  if (ilinYerleri.length === 0) {
+    yerDurum.textContent = "Bu il için henüz gezilecek yer eklenmedi.";
+  } else if (seciliIlceId !== null && gosterilecekler.length === 0) {
+    yerDurum.textContent = ilceAdi + " ilçesinde kayıtlı gezilecek yer yok. Koyu renkli bir ilçe seç.";
+  } else if (seciliIlceId !== null) {
+    yerDurum.textContent = ilceAdi + " ilçesinden " + gosterilecekler.length + " yer. Tümünü görmek için ilçeye tekrar dokun.";
+  } else {
+    yerDurum.textContent = "";
+  }
+
+  for (const yer of gosterilecekler) {
+    yerListesi.appendChild(yerKartiOlustur(yer));
+  }
+}
+
+function yerKartiOlustur(yer) {
+  const satir = document.createElement("li");
+  const kart = document.createElement("article");
+  kart.className = "yer-mini";
+
+  const metin = document.createElement("div");
+  metin.className = "yer-mini-metin";
+
+  const baslik = document.createElement("h4");
+  baslik.textContent = yer.ad;
+
+  const etiket = document.createElement("p");
+  etiket.className = "yer-etiket";
+  const ilceAdi = ilceAdlari[yer.ilce];
+  etiket.textContent = (TUR_ADLARI[yer.tur] || yer.tur) + (ilceAdi ? " · " + ilceAdi : "");
+
+  const aciklama = document.createElement("p");
+  aciklama.textContent = yer.aciklama;
+
+  metin.append(baslik, etiket, aciklama);
+  kart.append(yerFotografiOlustur(yer), metin);
+  satir.appendChild(kart);
+  return satir;
 }
 
 function tumBolgeyeDon() {
@@ -343,6 +450,7 @@ function tumBolgeyeDon() {
     return;
   }
   seciliIlId = null;
+  seciliIlceId = null;
 
   harita.classList.remove("yakin");
   for (const yol of katmanIller.children) {

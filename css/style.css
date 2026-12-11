@@ -298,14 +298,27 @@ a {
   fill: var(--cay);
 }
 
+/* Gezilecek yeri olmayan ilçeler soluk, olanlar koyu yeşil */
 .ilce {
   fill: var(--cay);
+  fill-opacity: 0.45;
   stroke-width: 1px;
+}
+
+.ilce.yer-var {
+  fill: var(--yayla);
+  fill-opacity: 1;
+}
+
+.ilce:hover,
+.ilce:focus-visible,
+.ilce.vurgulu {
+  fill-opacity: 1;
 }
 
 .ilce:hover,
 .ilce.vurgulu {
-  fill: var(--yayla);
+  fill: var(--deniz-acik);
 }
 
 .ilce.secili {
@@ -412,13 +425,11 @@ button {
 }
 
 .il-ozet,
-.durum-satir,
-.secili-ilce {
+.durum-satir {
   margin-top: var(--bosluk-1);
 }
 
-.durum-satir:empty,
-.secili-ilce:empty {
+.durum-satir:empty {
   display: none;
 }
 
@@ -451,8 +462,125 @@ button {
   border-color: var(--findik);
 }
 
-.secili-ilce {
+.ilce-listesi button.yer-var {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-weight: 600;
+  border-color: var(--cay);
+}
+
+.yer-sayisi {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  font-size: 0.75rem;
+  color: var(--kagit);
+  background: var(--yayla);
+  border-radius: 999px;
+}
+
+.ipucu {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Paneldeki küçük yer kartları: solda fotoğraf, sağda yazı */
+.yer-listesi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  margin: var(--bosluk-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yer-mini {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: var(--sis);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  transition: border-color var(--gecis), transform var(--gecis);
+}
+
+.yer-mini:hover {
+  border-color: var(--yayla);
+  transform: translateY(-2px);
+}
+
+.yer-mini h4 {
+  margin: 0;
+  font-family: var(--yazi-baslik);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.yer-mini p {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.yer-etiket {
+  margin: 0.15rem 0 0.3rem;
+  font-weight: 600;
+  color: var(--yayla);
+}
+
+.karanlik .yer-etiket {
+  color: var(--cay);
+}
+
+/* Fotoğraf kutusu: yüklenirken parlayan gri zemin, gelmezse yazı */
+.yer-foto {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--cizgi);
+  border-radius: calc(var(--kose) - 2px);
+}
+
+.yer-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yer-foto.yukleniyor {
+  background: linear-gradient(100deg, var(--cizgi) 30%, var(--yuzey) 50%, var(--cizgi) 70%);
+  background-size: 300% 100%;
+  animation: parilti 1.2s linear infinite;
+}
+
+.yer-foto.yukleniyor img {
+  opacity: 0;
+}
+
+.yer-foto img {
+  transition: opacity 300ms ease;
+}
+
+.yer-foto.foto-yok {
+  display: grid;
+  place-items: center;
+  padding: 0.25rem;
+  font-size: 0.75rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+@keyframes parilti {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
 .il-arama label {

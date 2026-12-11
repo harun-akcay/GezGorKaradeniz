@@ -17,9 +17,9 @@ Her madde bitince `[x]` yapılır ve ayrı bir commit atılır.
 - [ ] 18 ilin hepsini doldur (şu an: Trabzon, Rize, Artvin, Bolu) (Harun listeyi kontrol eder: doğru mu, eksik mi)
 
 ## 3. Harita sayfası (`index.html`)
-- [ ] İl panelinde o ilin gezilecek yerleri
-- [ ] Gezilecek yeri olan ilçeler haritada farklı renkte
-- [ ] İlçeye tıklayınca o ilçedeki yerler listelenir
+- [x] İl panelinde o ilin gezilecek yerleri
+- [x] Gezilecek yeri olan ilçeler haritada farklı renkte
+- [x] İlçeye tıklayınca o ilçedeki yerler listelenir
 - [ ] İlin anlık hava durumu (Open-Meteo API, anahtarsız)
 
 ## 4. Gezilecek Yerler sayfası (`yerler.html`)
